@@ -2475,8 +2475,8 @@ const YARD=(()=>{const V3=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),B=stella.B,SM=
  // ----- the players -----
  let ph='aim',pw=0,chg=false,hit=0,ct=0,hold=0,back=0,dir=0,cs=null,cl=V3(),fresh=true,PL=[],ti=0,win=null,ff=false,pickN=1,nOpp=0,sT=0,think=null,hitX=0,hitZ=0;let best=0,wins=0;try{best=+localStorage.getItem('sf-croquet-course')||0;wins=+localStorage.getItem('sf-croquet-wins')||0;pickN=clamp(+(localStorage.getItem('sf-croquet-opp')??1)||0,0,3)}catch{}
  const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
- // er: how far off the aim can be. Gunnar is the careful one, Olle hits wild
- const FOLK=[{name:'Elsa',er:.095,o:{hair:0xc9a063,top:0x4f7fc4,jeans:0xe8e0cc}},{name:'Olle',er:.125,o:{hair:0x6b3f26,short:1,wide:1.08,top:0xc8503e,jeans:0x3b4a63}},{name:'Gunnar',er:.075,o:{hair:0x9a958e,short:1,wide:1.1,top:0x4f8a5a,jeans:0x4b4a45}}],MC=[0xe2b21c,0x2456b0,0xd9261f,0x2fa84a];
+ // er: how far off the aim can be. Ossian is the careful one, Rasmus hits wild
+ const FOLK=[{name:'Max',er:.095,o:{hair:0xc9a063,top:0x4f7fc4,jeans:0xe8e0cc}},{name:'Rasmus',er:.125,o:{hair:0x6b3f26,short:1,wide:1.08,top:0xc8503e,jeans:0x3b4a63}},{name:'Ossian',er:.075,o:{hair:0x9a958e,short:1,wide:1.1,top:0x4f8a5a,jeans:0x4b4a45}}],MC=[0xe2b21c,0x2456b0,0xd9261f,0x2fa84a];
  const folk=i=>{const f=FOLK[i];if(f.m)return f;const o=f.o,m=makeStella({...CONFIG.stella,brows:new THREE.Color(o.hair).multiplyScalar(.75).getHex(),tie:o.hair,hem:o.jeans,trim:o.top,...o});if(o.short)m.B.tail1.scale.setScalar(.001);if(o.wide)m.B.chest.scale.set(o.wide,1,1.05);m.S.idle=i*7;m.root.visible=false;scene.add(m.root);f.m=m;f.mal=malletG(MC[i+1]);f.mal.visible=false;return f};
  const you={name:'Stella',b:me,you:true,st:0,er:0},cp=()=>PL[ti],vs=()=>PL.length>1;
  const pass=(b,live)=>{b.next++;if(!live)return;const p=PL.find(q=>q.b===b),mine=p===cp();if(!p)return;knock(1200,.12,.12,8);for(let i=0;i<10;i++){const a=i*.63;bit(b.x,gy(b.x,b.z)+.12,b.z,Math.sin(a)*.7,1+Math.random()*.6,Math.cos(a)*.7,.6,.016,4,i%2?0xffd34d:0xf7f3ea)}
@@ -2488,7 +2488,7 @@ const YARD=(()=>{const V3=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),B=stella.B,SM=
  // ----- the box where you choose how many to play against, and the points during the round -----
  const box=document.createElement('div');box.id='crq';box.className='panel';box.hidden=true;$('hud').append(box);{const s=document.createElement('style');s.textContent='#crq{position:absolute;left:50%;top:16px;transform:translateX(-50%);font-weight:600;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}#crq[hidden]{display:none}#crq.pick{top:auto;bottom:128px;padding:18px 24px}#crq h3{margin:0 0 12px;font-size:18px}#crq button{font:inherit;color:inherit;background:#ffffff1c;border:2px solid transparent;border-radius:12px;padding:9px 16px;margin:0 4px;cursor:pointer;pointer-events:auto}#crq button.on{background:#ffd34d;color:#1d2733}#crq p{margin:12px 0 0;font-weight:500;opacity:.8;font-size:14px}#crq span{display:inline-block;margin:0 9px;opacity:.75}#crq span.on{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}#crq i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}#crq u{display:block;width:220px;height:10px;margin:8px auto 0;border-radius:5px;background:#ffffff2e;overflow:hidden}#crq b{display:block;height:100%;width:0;background:#ffd34d}#crq small{display:block;font-size:inherit;margin-bottom:6px}';document.head.append(s)}
  let boxT='';const paint=(cls,h)=>{const k=cls+h;if(k!==boxT){boxT=k;box.className='panel '+cls;box.innerHTML=h}box.hidden=!h};
- const going=()=>!fresh&&PL.some(p=>p.st>0),opts=()=>[...(going()?[[-1,'Go on']]:[]),[0,'Alone'],[1,'Elsa'],[2,'Elsa and Olle'],[3,'All three']];
+ const going=()=>!fresh&&PL.some(p=>p.st>0),opts=()=>[...(going()?[[-1,'Go on']]:[]),[0,'Alone'],[1,'Max'],[2,'Max and Rasmus'],[3,'All three']];
  const pickBox=()=>{paint('pick',`<h3>${going()?'Croquet':'Croquet: who do you play with?'}</h3>${opts().map(([n,t])=>`<button data-n="${n}" class="${n===pickN?'on':''}">${t}</button>`).join('')}<p>${best?`Your best round alone: ${best} strokes`:'Through every hoop, the tunnel and the jump, then hit the peg'}${wins?`&nbsp;&nbsp;&nbsp;Won against others: ${wins}`:''}</p>`)};
  const hex=c=>'#'+c.toString(16).padStart(6,'0');
  const score=()=>{const p=cp(),g=gateOf(me);let h;if(win)h=`<small>${win.you?(vs()?'You win!':'Finished!'):win.name+' wins!'}</small>`;else h=`<small>${p.you?(vs()?'Your turn: ':'')+g.name:p.name+' plays'}${vs()?'':`&nbsp;&nbsp;&nbsp;${me.next+1} of ${NG+1}&nbsp;&nbsp;&nbsp;Strokes ${you.st}${best?`&nbsp;&nbsp;&nbsp;Best ${best}`:''}`}</small>`;
@@ -2875,8 +2875,8 @@ const PANE=new Set(),TOD=(()=>{const C=h=>new THREE.Color(h),MOONL=C(0x5f7cc0);
  // hour of the day -> place in the table above: night 3, first light 4, day 5 (= 0), evening 6, sunset 7, night 8
  const MARK=[[0,3],[2.8,3],[DAWN,4],[8,5],[16.5,5],[20,6],[SET,7],[23.4,8],[24,8]],place=h=>{let i=0;while(h>=MARK[i+1][0]&&i<MARK.length-2)i++;const[a,u]=MARK[i],[b,w]=MARK[i+1];return lerp(u,w,(h-a)/(b-a))%5};
  let bakeH=.03; // how far the clock may go before the light on things is painted again; more while she sleeps
- let hour=15,saveT=0,wall=0;try{const v=parseFloat(localStorage.getItem('sf-clock'));if(v>=0&&v<24)hour=v}catch{}
- const save=()=>{saveT=0;try{localStorage.setItem('sf-clock',hour.toFixed(3))}catch{}},ld=new THREE.Vector3();
+ let hour=8,wall=0; // every game starts in the morning
+ const ld=new THREE.Vector3();
  const alloc=pm._allocateTargets.bind(pm);pm._allocateTargets=()=>env||(env=alloc()); // one texture, painted over: a new one each time makes every material check itself again
  const bake=()=>{envH=shown;const tm=renderer.toneMapping;scene.environment=pm.fromScene(es,.03,.1,100).texture;renderer.toneMapping=tm};
  const apply=h=>{shown=h;p=place(h);const i=Math.min(4,Math.floor(p)),f=p-i,ni=num(i,9,f);NIGHT.value=ss(.12,.75,ni);U.night.value=ss(.55,1,ni);
@@ -2888,11 +2888,11 @@ const PANE=new Set(),TOD=(()=>{const C=h=>new THREE.Color(h),MOONL=C(0x5f7cc0);
   mix(i,2,f,sun.color);sun.intensity=num(i,3,f);sunF.color.copy(sun.color);sunF.intensity=sun.intensity;U.sunC.value.copy(sun.color).multiplyScalar(sun.intensity/3.7);mix(i,4,f,U.top.value);mix(i,5,f,U.hor.value);mix(i,6,f,U.glow.value);mix(i,7,f,U.cloudC.value);mix(i,8,f,U.shadeC.value);
   scene.fog.color.copy(U.hor.value);scene.fog.near=110;scene.fog.far=num(i,10,f)*1.25;HE.i=lerp(.38,.95,ss(.4,1,ni));HE.c.copy(U.top.value).lerp(U.hor.value,.5).lerp(MOONL,NIGHT.value*.85);hemi.groundColor.set(0x4e4a34).multiplyScalar(lerp(1,.5,NIGHT.value));HE.g.copy(hemi.groundColor);hemi.color.copy(HE.c);hemi.intensity=HE.i;
   GLOW.value=NIGHT.value;if(Math.abs(h-envH)>bakeH)bake()};
- return{get p(){return p},get hour(){return hour},set hour(h){hour=(h%24+24)%24;save()},get birds(){return hour<DAWN-.9||hour>SET+.4?0:hour<8?1.3:hour<18?1:.8},
+ return{get p(){return p},get hour(){return hour},set hour(h){hour=(h%24+24)%24},get birds(){return hour<DAWN-.9||hour>SET+.4?0:hour<8?1.3:hour<18?1:.8},
   set on(v){on=v;if(v){envH=-9;apply(shown<0?hour:shown)}else scene.environment=null},get on(){return on},
   skip(d,b=.03){hour=((hour+d)%24+24)%24;bakeH=b},
   // the clock stands still in the menu; before the first start the menu shows a summer evening
-  step(dt){const now=performance.now(),el=Math.min(1,(now-wall)/1000);wall=now;if(started){hour=(hour+el/60)%24;if((saveT+=el)>5)save()}DAISY.m.emissiveIntensity=.12*(1-NIGHT.value);if(!on)return;for(const m of PANE){m.emissiveIntensity=GLOW.value*1.3*(1-inK);m.opacity=lerp(.26,.7,GLOW.value*(1-inK))}scene.environmentIntensity=lerp(1,.22,inK);const h=!started&&firstPlay?TITLE:hour;if(h!==shown)apply(h)}}})();
+  step(dt){const now=performance.now(),el=Math.min(1,(now-wall)/1000);wall=now;if(started)hour=(hour+el/60)%24;DAISY.m.emissiveIntensity=.12*(1-NIGHT.value);if(!on)return;for(const m of PANE){m.emissiveIntensity=GLOW.value*1.3*(1-inK);m.opacity=lerp(.26,.7,GLOW.value*(1-inK))}scene.environmentIntensity=lerp(1,.22,inK);const h=!started&&firstPlay?TITLE:hour;if(h!==shown)apply(h)}}})();
 // ---------- art styles: cel light in the materials, ink lines, paint and colour in one pass over the picture ----------
 // ---------- daylight in the house: how much sky each spot in the rooms can see through the windows, worked out once at the start ----------
 // Kept as a small block of numbers that the wall and furniture colours read, so it costs no extra lights and no extra shadows.
