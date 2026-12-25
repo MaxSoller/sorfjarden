@@ -1,6 +1,6 @@
 # Sörfjärden
 
-A small browser game set in the Swedish village of Sörfjärden. Drive home over the bridge, walk around, ride a bike, play tennis and croquet, mow the lawn, swim and buy a cookie at the kiosk.
+A small browser game set in the Swedish village of Sörfjärden. Drive home over the bridge, walk around, ride a bike, drive the car, row a boat, play tennis and croquet, mow the lawn, cook dinner, swim and buy a cookie at the kiosk.
 
 **Play:** https://maxsoller.github.io/sorfjarden/
 
